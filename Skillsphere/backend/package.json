@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "postinstall": "prisma generate",
     "studio": "npx prisma studio --port 51212",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
