@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from 'react-router-dom'
 import "./star_background.css";
 import "./Subpage.css";
 import mediumLogo from "../media/medium_logo.png";
@@ -8,6 +8,7 @@ export default function SpaceBackground() {
   const canvasRef = useRef(null);
   const squarclesRef = useRef(null);
   const plansHeroRef = useRef(null);
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.body.classList.add("subpage-no-scrollbar");
@@ -342,11 +343,11 @@ export default function SpaceBackground() {
           <ul>
             <li><a href="#">Discover</a></li>
             <li><Link to="/community">Community</Link></li>
-            <li><a href="#">Events</a></li>
+            <li><Link to="/events">Events</Link></li>
             <li><a href="#">Blog</a></li>
           </ul>
 
-          <button className="cta-btn">Sign up -&gt;</button>
+          <button className="cta-btn" onClick={() => navigate('/signin')}>Sign in -&gt;</button>
         </nav>
 
         <header ref={plansHeroRef} className="plans-hero" aria-label="Pricing plans introduction">

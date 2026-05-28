@@ -164,7 +164,7 @@ export default function CommunityPage() {
 				<ul>
 					<li><a href="#">Discover</a></li>
 					<li><Link to="/community">Community</Link></li>
-					<li><a href="#">Events</a></li>
+					<li><Link to="/events">Events</Link></li>
 					<li><a href="#">Blog</a></li>
 				</ul>
 
@@ -172,7 +172,7 @@ export default function CommunityPage() {
 					Subscribe <span className="star">✦</span>
 				</button>
 
-				<button className="cta-btn">Sign up -&gt;</button>
+				<button className="cta-btn" onClick={() => navigate('/signin')}>Sign in -&gt;</button>
 			</nav>
 
 			<main className="communitypage-content">
@@ -242,7 +242,7 @@ export default function CommunityPage() {
 					<div className="community-end-note" aria-label="End of list message">
 						<p>Oops looks like you've reached the end - maybe create your own server.</p>
 						<p className="community-end-note-sub">
-							Also check out <a href="#" className="community-end-note-link">events</a> and discover what is next.
+							Also check out <Link to="/events" className="community-end-note-link">events</Link> and discover what is next.
 						</p>
 					</div>
 				</section>

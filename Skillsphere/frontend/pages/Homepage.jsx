@@ -4,6 +4,8 @@ import './star_background.css'
 import mediumLogo from '../media/medium_logo.png'
 import { Link, useNavigate } from 'react-router-dom'
 import Footer from '../src/components/Footer'
+import '../src/components/NaviBar.css'
+
 
 
 export default function Homepage() {
@@ -208,23 +210,26 @@ export default function Homepage() {
         <canvas ref={canvasRef} className="space-canvas" />
       </div>
 
-      <nav>
+      <nav className="navi-bar">
+
         <Link to="/" className="logo" aria-label="Go to home">
         <img src={mediumLogo} alt="Devspace logo" className="logo-img" />
       </Link>
 
+
     <ul>
        <li><a href="#">Discover</a></li>
        <li><Link to="/community">Community</Link></li>
-       <li><a href="#">Events</a></li>
+       <li><Link to="/events">Events</Link></li>
       <li><a href="#">Blog</a></li>
       </ul>
+
 
       <button className="subscribe-btn" onClick={() => navigate('/subpage')}>
         Subscribe <span className="star">✦</span>
       </button>
 
-      <button className="cta-btn">Sign up -&gt;</button>
+      <button className="cta-btn" type="button" onClick={() => navigate('/signin')}>Sign in -&gt;</button>
     </nav>
 
       <section className="hero-wrapper">

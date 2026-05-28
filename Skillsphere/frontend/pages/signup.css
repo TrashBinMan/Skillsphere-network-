@@ -1,0 +1,114 @@
+/* Signup page */
+
+.signup-page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding-top: 88px; /* space for fixed navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.signup-card {
+  width: min(520px, 100%);
+  background: rgba(16, 10, 40, 0.55);
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+  border-radius: 26px;
+  padding: 28px 26px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+}
+
+.signup-title {
+  font-family: 'Orbitron', sans-serif;
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.signup-subtitle {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  background: rgba(10, 6, 26, 0.35);
+  color: #fff;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+  border-color: rgba(155, 127, 232, 0.7);
+  box-shadow: 0 0 0 4px rgba(155, 127, 232, 0.18);
+}
+
+.signup-btn {
+  margin-top: 6px;
+  background: linear-gradient(135deg, #5e3bb5, #9b7fe8);
+  color: #fff;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 28px rgba(94, 59, 181, 0.4);
+}
+
+.signup-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.1);
+}
+
+.signup-already {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.signup-already a {
+  color: #e9d5ff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.signup-already a:hover {
+  text-decoration: underline;
+}
+
