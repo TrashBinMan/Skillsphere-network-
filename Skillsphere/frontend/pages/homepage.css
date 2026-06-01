@@ -20,9 +20,9 @@
 
 nav .subscribe-btn {
   background: linear-gradient(135deg, #13224f, #4a2f9f);
-  color: #fff7b0;
-  border: 1px solid rgba(255, 235, 140, 0.35);
-  padding: 11px 18px;
+  color: #ffffff;
+  border: 1.5px solid rgba(160, 150, 220, 0.4);
+  padding: 9px 18px;
   border-radius: 999px;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.88rem;
@@ -32,14 +32,16 @@ nav .subscribe-btn {
   align-items: center;
   gap: 8px;
   box-shadow: 0 4px 18px rgba(19, 34, 79, 0.35);
-  margin-left: auto;   /* duwt hem naar rechts */
+  margin-left: auto;   /* pushes it to the right */
   margin-right: 60px; 
 }
 
 nav .subscribe-btn .star {
-  color: #ffd95a;
-  font-size: 0.9rem;
+  color: #ffffff;
+  font-size: 1.35rem;
+  display: inline-block;
   line-height: 1;
+  transform: translateY(-1px);
 
 }
 
@@ -51,9 +53,9 @@ nav .cta-btn {
 
 nav .subscribe-btn:hover,
 nav .cta-btn:hover {
-  transform: translateY(-2px) scale(1.04); /* naar voren */
+  transform: translateY(-2px) scale(1.04); /* pop forward */
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  filter: brightness(1.12); /* iets lichter/witter effect */
+  filter: brightness(1.12); /* slightly brighter effect */
 }
 nav .subscribe-btn:hover { color: #fff; }
 
@@ -70,24 +72,24 @@ nav .subscribe-btn:hover { color: #fff; }
   align-items: center;
   justify-content: space-between;
   padding: 0 24px 0 0;
-  background: #1a1340; /* solid kleur */
+  background: #1a1340; /* solid color */
   border-bottom: 1px solid rgba(155,127,232,0.18);
 
-  backdrop-filter: none;         /* uitzetten */
-  -webkit-backdrop-filter: none; /* uitzetten */
+  backdrop-filter: none;         /* disabled */
+  -webkit-backdrop-filter: none; /* disabled */
 }
 
 nav .logo {
   display: flex;
   align-items: center;
-  margin-left: -18px;            /* meer naar links */
+  margin-left: -18px;            /* further left */
 }
 
 nav .logo-img {
   height: 300px;
   width: auto;
   display: block;
-  transform: translate(-6px, 8px); /* iets omlaag + klein beetje links */
+  transform: translate(-6px, 8px); /* slightly lower + a bit left */
 }
 
     nav .logo span { color: var(--accent); }
@@ -95,7 +97,7 @@ nav .logo-img {
 nav ul {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%); /* exact in het midden */
+  transform: translateX(-50%); /* exactly centered */
   display: flex;
   gap: 34px;
   list-style: none;
@@ -104,7 +106,7 @@ nav ul {
 }
 
 nav .cta-btn {
-  margin-left: 0; /* niet meer duwen */
+  margin-left: 0; /* no extra push */
 }
 
     nav ul li a {
@@ -113,12 +115,12 @@ nav .cta-btn {
   font-weight: 700;
   color: rgba(255,255,255,0.78);
   transition: color 0.2s, transform 0.2s, text-shadow 0.2s;
-  display: inline-block; /* nodig voor translate */
+  display: inline-block; /* needed for translate */
 }
 
    nav ul li a:hover {
   color: #fff;
-  transform: translateY(-2px) scale(1.04); /* naar voren/omhoog */
+  transform: translateY(-2px) scale(1.04); /* pop forward/up */
   text-shadow: 0 0 12px rgba(255,255,255,0.45);
 }
 
@@ -372,7 +374,7 @@ nav .cta-btn {
 
 .hero-card:hover,
 .hero-card-secondary:hover {
-  transform: translateY(calc(-40% - 4px)); /* klein beetje omhoog */
+  transform: translateY(calc(-40% - 4px)); /* slightly upward */
   box-shadow: 0 14px 40px rgba(61, 43, 142, 0.13);
   border-color: rgba(94, 59, 181, 0.18);
 }

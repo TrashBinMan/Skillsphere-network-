@@ -1,8 +1,10 @@
 import './homepage.css'
 import heroGif from '../media/A_seamless_loop_of_the_spaceship_flying_the.gif'
 import mediumLogo from '../media/medium_logo.png'
+import { useNavigate } from 'react-router-dom'
 
 export default function Homepage() {
+  const navigate = useNavigate()
   const name = "Devspace"
   const description = "Discover and connect with professionals in your industry."
 
@@ -14,19 +16,17 @@ export default function Homepage() {
       </div>
 
     <ul>
-       <li><a href="#">Ontdek</a></li>
+       <li><a href="#">Discover</a></li>
        <li><a href="#">Community</a></li>
        <li><a href="#">Events</a></li>
        <li><a href="#">Blog</a></li>
       </ul>
 
-      <button className="subscribe-btn">
-        <span className="star">★</span>
-        Subscribe
-        <span className="star">★</span>
+      <button className="subscribe-btn" onClick={() => navigate('/subpage')}>
+        Subscribe <span className="star">✦</span>
       </button>
 
-      <button className="cta-btn">Meld je aan -&gt;</button>
+      <button className="cta-btn">Sign up -&gt;</button>
     </nav>
 
       <section className="hero-wrapper">
