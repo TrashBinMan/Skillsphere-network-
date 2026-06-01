@@ -7,6 +7,7 @@ import mediumLogo from "../media/medium_logo.png";
 export default function SpaceBackground() {
   const canvasRef = useRef(null);
   const squarclesRef = useRef(null);
+  const plansHeroRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.add("subpage-no-scrollbar");
@@ -121,6 +122,7 @@ export default function SpaceBackground() {
 
   useEffect(() => {
     const squarclesRow = squarclesRef.current;
+    const plansHero = plansHeroRef.current;
     if (!squarclesRow) return undefined;
 
     const squarcles = squarclesRow.querySelectorAll(".squarcle");
@@ -194,10 +196,26 @@ export default function SpaceBackground() {
       }
     };
 
+    const applyHeroState = (progressValue) => {
+      if (!plansHero) return;
+
+      const fadeStart = 0.05;
+      const fadeEnd = 0.28;
+      const fadeProgress = clamp01((progressValue - fadeStart) / (fadeEnd - fadeStart));
+      const opacity = 1 - fadeProgress;
+      const blurAmount = fadeProgress * 10;
+      const liftAmount = fadeProgress * 26;
+
+      plansHero.style.opacity = `${opacity}`;
+      plansHero.style.transform = `translate(-50%, ${liftAmount}px) scale(${1 - fadeProgress * 0.02})`;
+      plansHero.style.filter = `blur(${blurAmount}px)`;
+    };
+
     const updateSquarcleLift = () => {
       const pageProgress = getPageProgress();
       if (pageProgress !== null) {
         targetProgress = pageProgress;
+        applyHeroState(pageProgress);
       }
     };
 
@@ -236,6 +254,7 @@ export default function SpaceBackground() {
 
       const elapsed = (performance.now() - startTime) / 1000;
       const state = getLiftState(currentProgress, elapsed);
+      applyHeroState(currentProgress);
       lastLiveY[0] = state.outerY;
       lastLiveY[1] = state.middleY;
       lastLiveY[2] = state.outerYRight;
@@ -322,7 +341,7 @@ export default function SpaceBackground() {
 
           <ul>
             <li><a href="#">Discover</a></li>
-            <li><a href="#">Community</a></li>
+            <li><Link to="/community">Community</Link></li>
             <li><a href="#">Events</a></li>
             <li><a href="#">Blog</a></li>
           </ul>
@@ -330,21 +349,72 @@ export default function SpaceBackground() {
           <button className="cta-btn">Sign up -&gt;</button>
         </nav>
 
+        <header ref={plansHeroRef} className="plans-hero" aria-label="Pricing plans introduction">
+          <h1>Choose your plan</h1>
+          <p>Cancel anytime, no hidden fees</p>
+        </header>
+
         <section ref={squarclesRef} className="squarcles-row" aria-label="Three centered squarcles">
-          <div className="squarcle">
+          <div className="squarcle squarcle-basic">
             <h3 className="plan-title">Basic</h3>
-            <button className="plan-price-btn">Free</button>
+            <p className="plan-subtitle">For developers who want to build their network at their own pace.</p>
+            <ul className="plan-features">
+              <li>Personal username and profile accent color</li>
+              <li>Access to public servers and communities</li>
+              <li>Direct messages and server text chats</li>
+              <li>Add up to 75 friends</li>
+              <li>Basic Discover filters</li>
+            </ul>
+            <div className="plan-footer">
+              <p className="plan-terms">
+                Plan terms apply. <Link to="/terms/basic">View Basic Terms</Link>
+              </p>
+              <button className="plan-price-btn">Free</button>
+            </div>
           </div>
 
-          <div className="squarcle">
+          <div className="squarcle squarcle-pro">
             <h3 className="plan-title">Pro</h3>
+            <p className="plan-subtitle">For active builders who want more control, visibility, and growth tools.</p>
             <p className="plan-badge">Most popular</p>
-            <button className="plan-price-btn">9.99/Month</button>
+            <ul className="plan-features">
+              <li>Everything in Basic</li>
+              <li>Voice calls and private group chats</li>
+              <li>3 custom profile presets with banner</li>
+              <li>Advanced Discover filters</li>
+              <li>Up to 5 custom themes and color palettes</li>
+              <li>Faster support and priority updates</li>
+              <li>Higher profile visibility in Discover</li>
+              <li>Upload larger files in chats</li>
+            </ul>
+            <div className="plan-footer">
+              <p className="plan-terms">
+                Plan terms apply. <Link to="/terms/pro">View Pro Terms</Link>
+              </p>
+              <button className="plan-price-btn">EUR 9.99 / month</button>
+            </div>
           </div>
 
-          <div className="squarcle">
+          <div className="squarcle squarcle-ultra">
             <h3 className="plan-title">Ultra</h3>
-            <button className="plan-price-btn">19.99/Month</button>
+            <p className="plan-subtitle">For creators and teams who want the full premium experience.</p>
+            <ul className="plan-features">
+              <li>Everything in Pro</li>
+              <li>Create private servers with moderation tools</li>
+              <li>Voice and video calls with screen sharing</li>
+              <li>Full custom themes: colors, type, and layout</li>
+              <li>Unlimited friends and profile variants</li>
+              <li>Early access to beta features</li>
+              <li>Custom server roles and permission presets</li>
+              <li>Advanced analytics for community growth</li>
+              <li>Priority access to new AI-powered tools</li>
+            </ul>
+            <div className="plan-footer">
+              <p className="plan-terms">
+                Plan terms apply. <Link to="/terms/ultra">View Ultra Terms</Link>
+              </p>
+              <button className="plan-price-btn">EUR 19.99 / month</button>
+            </div>
           </div>
         </section>
       </div>

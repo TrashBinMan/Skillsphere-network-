@@ -1,4 +1,4 @@
-# Skillsphere Network
+# Devspace Network
 
 Full-stack web application — React + Vite frontend, Node.js/Express backend, PostgreSQL via Prisma ORM (hosted on Prisma's managed database).
 

@@ -1,7 +1,7 @@
 export default function Navbar() {
   return (
     <nav>
-      <span>Skillsphere</span>
+      <span>Devspace</span>
     </nav>
   )
 }
