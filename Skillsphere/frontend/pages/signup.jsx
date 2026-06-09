@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import mediumLogo from '../media/medium_logo.png'
 import Footer from '../src/components/Footer'
@@ -9,6 +9,35 @@ import './star_background.css'
 export default function Signup() {
   const canvasRef = useRef(null)
   const navigate = useNavigate()
+  const [form, setForm] = useState({ name: '', email: '', password: '' })
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(data.error ?? 'Signup failed')
+      } else {
+        navigate('/')
+      }
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
 
   useEffect(() => {
@@ -157,24 +186,26 @@ export default function Signup() {
           <h1 className="signup-title">Create your account</h1>
           <p className="signup-subtitle">Join Devspace and start building your network.</p>
 
-          <form className="signup-form" onSubmit={(e) => e.preventDefault()}>
+          <form className="signup-form" onSubmit={handleSubmit}>
             <label className="field">
               <span className="label-text">Name</span>
-              <input className="input" type="text" placeholder="Your name" required />
+              <input className="input" type="text" name="name" value={form.name} onChange={handleChange} placeholder="Your name" required />
             </label>
 
             <label className="field">
               <span className="label-text">Email</span>
-              <input className="input" type="email" placeholder="you@example.com" required />
+              <input className="input" type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" required />
             </label>
 
             <label className="field">
               <span className="label-text">Password</span>
-              <input className="input" type="password" placeholder="••••••••" required />
+              <input className="input" type="password" name="password" value={form.password} onChange={handleChange} placeholder="••••••••" minLength={8} required />
             </label>
 
-            <button className="signup-btn" type="submit">
-              Sign up
+            {error && <p className="form-error">{error}</p>}
+
+            <button className="signup-btn" type="submit" disabled={loading}>
+              {loading ? 'Creating account…' : 'Sign up'}
             </button>
 
             <p className="signup-already">
