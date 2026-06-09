@@ -1,9 +1,6 @@
 import { prisma } from "../lib/prisma";
 
 async function main() {
-  const user = await prisma.user.findUnique({
-    where: { email: "alice@prisma.io" }
-  });
 
   const allUsers = await prisma.user.findMany({
     include: {
