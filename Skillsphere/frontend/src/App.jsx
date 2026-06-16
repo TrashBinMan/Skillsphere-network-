@@ -12,6 +12,7 @@ import SigninPage from '../pages/signin'
 
 
 
+
 export default function App() {
   return (
     <Router>
@@ -24,7 +25,7 @@ export default function App() {
         <Route path="/events" element={<EventsPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/signin" element={<SigninPage />} />
-
+        
         <Route path="/blog" element={<Blogpage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/terms/:section" element={<TermsPage />} />
