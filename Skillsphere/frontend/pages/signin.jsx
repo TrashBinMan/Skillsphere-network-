@@ -30,7 +30,7 @@ export default function Signin() {
       if (!res.ok) {
         setError(data.error ?? 'Sign in failed')
       } else {
-        navigate('/')
+        navigate('/search')
       }
     } catch {
       setError('Something went wrong. Please try again.')
