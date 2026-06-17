@@ -2,10 +2,14 @@ import { Request, Response, NextFunction } from 'express'
 import jwt from 'jsonwebtoken'
 
 export interface AuthRequest extends Request {
-  userId?: string
+  userId?: number
 }
 
-export function requireAuth(req: AuthRequest, res: Response, next: NextFunction): void {
+export function requireAuth(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): void {
   const token = (req.cookies as Record<string, string>)?.token
 
   if (!token) {
@@ -14,7 +18,11 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
   }
 
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string }
+    const payload = jwt.verify(
+      token,
+      process.env.JWT_SECRET!
+    ) as { userId: number }
+
     req.userId = payload.userId
     next()
   } catch {
