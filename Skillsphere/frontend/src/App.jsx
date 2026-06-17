@@ -10,6 +10,7 @@ import EventsPage from '../pages/events'
 import SignupPage from '../pages/signup'
 import SigninPage from '../pages/signin'
 import Profile from '../pages/profile'
+import UserPage from '../pages/User_page'
 
 
 
