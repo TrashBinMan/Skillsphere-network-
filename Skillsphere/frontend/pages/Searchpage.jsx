@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./SearchPage.css";
+import "./Searchpage.css";
 
 export default function SearchPage() {
   const [zoekterm, setZoekterm] = useState("");
