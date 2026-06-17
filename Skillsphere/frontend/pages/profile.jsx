@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './profile.css'
 
 export default function Profile() {
+  const navigate = useNavigate()
   const [user, setUser] = useState(null)
 
   const [displayName, setDisplayName] = useState('')
@@ -43,6 +45,7 @@ export default function Profile() {
       setUser(updatedUser)
 
       alert('Profile updated!')
+      navigate('/search')
     } catch (err) {
       console.error(err)
     }
