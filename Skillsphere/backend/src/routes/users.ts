@@ -23,6 +23,7 @@ router.get('/search', async (req: Request, res: Response) => {
         id: true,
         username: true,
         displayName: true,
+        
         avatarUrl: true,
         bio: true,
       },
