@@ -4,6 +4,7 @@ import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import authRoutes from './routes/auth'
 import profileRoutes from './routes/profile'
+import usersRoutes from './routes/users'
 
 const app = express()
 const PORT = process.env.PORT ?? 4000
@@ -18,6 +19,7 @@ app.use(cookieParser())
 
 app.use('/api/auth', authRoutes)
 app.use('/api/profile', profileRoutes)
+app.use('/api/users', usersRoutes)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`)

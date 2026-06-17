@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom'
 import "./Searchpage.css";
 
 export default function SearchPage() {
   const [zoekterm, setZoekterm] = useState("");
   const [activeFilter, setActiveFilter] = useState("");
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
 
   const filters = [
     "HTML",
@@ -15,10 +20,42 @@ export default function SearchPage() {
     "TypeScript",
   ];
 
-  const zoekResultaten = filters.filter((filter) =>
-    filter.toLowerCase().includes(zoekterm.toLowerCase()) &&
-    (activeFilter === "" || activeFilter === filter)
-  );
+  const zoekResultaten = []
+
+  useEffect(() => {
+    const q = zoekterm.trim()
+    if (!q) {
+      setUsers([])
+      setError('')
+      return
+    }
+
+    let cancelled = false
+    const id = setTimeout(async () => {
+      setLoading(true)
+      setError('')
+      try {
+        const res = await fetch(`/api/users/search?q=${encodeURIComponent(q)}`, { credentials: 'include' })
+        const data = await res.json()
+        if (!res.ok) {
+          setError(data.error ?? 'Search failed')
+          setUsers([])
+        } else {
+          if (!cancelled) setUsers(data.users || [])
+        }
+      } catch (err) {
+        if (!cancelled) setError('Could not reach backend')
+        setUsers([])
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }, 300)
+
+    return () => {
+      cancelled = true
+      clearTimeout(id)
+    }
+  }, [zoekterm])
 
   return (
     <div className="searchPage">
@@ -33,7 +70,7 @@ export default function SearchPage() {
 
         <input
           type="text"
-          placeholder="Zoek een programmeertaal..."
+          placeholder="search for users..."
           value={zoekterm}
           onChange={(e) => setZoekterm(e.target.value)}
           className="searchBar"
@@ -43,7 +80,7 @@ export default function SearchPage() {
 
       <div className="mainContent">
 
-        {/* Filters */}
+        {/* Filters (kept for layout) */}
 
         <aside className="filters">
 
@@ -71,25 +108,30 @@ export default function SearchPage() {
           <h2>Zoekresultaten</h2>
 
           {zoekterm === "" ? (
-
             <p>Typ iets in de zoekbalk.</p>
-
-          ) : zoekResultaten.length > 0 ? (
-
-            zoekResultaten.map((item) => (
-
-              <div key={item} className="resultItem">
-
-                {item}
-
+          ) : loading ? (
+            <p>Laden…</p>
+          ) : error ? (
+            <p style={{ color: 'red' }}>{error}</p>
+          ) : users.length > 0 ? (
+            users.map((user) => (
+              <div key={user.id} className="resultItem" style={{ cursor: 'pointer' }} onClick={() => navigate(`/profile/${user.username}`)}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  {user.avatarUrl ? (
+                    <img src={user.avatarUrl} alt={user.username} width={48} height={48} style={{ borderRadius: '50%' }} />
+                  ) : (
+                    <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#444' }} />
+                  )}
+                  <div>
+                    <strong>{user.displayName ?? user.username}</strong>
+                    <div>@{user.username}</div>
+                    {user.bio && <div style={{ fontSize: '0.85rem', color: '#ddd' }}>{user.bio}</div>}
+                  </div>
+                </div>
               </div>
-
             ))
-
           ) : (
-
             <p>Geen resultaten gevonden.</p>
-
           )}
 
         </section>

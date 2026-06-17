@@ -1,13 +1,16 @@
-import { Router, Request, Response } from 'express'
+import { Router } from 'express'
 import { prisma } from '../../lib/prisma'
+import { requireAuth, AuthRequest } from '../middleware/requireAuth'
 
 const router = Router()
 
-router.get('/search', async (req: Request, res: Response) => {
+// GET /api/users/search?q=term&limit=10
+router.get('/search', requireAuth, async (req: AuthRequest, res) => {
   try {
-    const q = (req.query.q as string)?.trim() ?? ''
+    const q = String(req.query.q ?? '')
+    const limit = Math.min(50, Number(req.query.limit) || 10)
 
-    if (!q) {
+    if (!q.trim()) {
       res.json({ users: [] })
       return
     }
@@ -23,17 +26,43 @@ router.get('/search', async (req: Request, res: Response) => {
         id: true,
         username: true,
         displayName: true,
-        
         avatarUrl: true,
         bio: true,
       },
-      take: 20,
+      take: limit,
     })
 
     res.json({ users })
   } catch (err) {
     console.error(err)
-    res.status(500).json({ error: 'Internal server error' })
+    res.status(500).json({ error: 'Server error' })
+  }
+})
+
+// GET /api/users/:username  (public)
+router.get('/:username', async (req, res) => {
+  try {
+    const { username } = req.params
+    const user = await prisma.user.findUnique({
+      where: { username },
+      select: {
+        id: true,
+        username: true,
+        displayName: true,
+        avatarUrl: true,
+        bio: true,
+      },
+    })
+
+    if (!user) {
+      res.status(404).json({ error: 'User not found' })
+      return
+    }
+
+    res.json(user)
+  } catch (err) {
+    console.error(err)
+    res.status(500).json({ error: 'Server error' })
   }
 })
 

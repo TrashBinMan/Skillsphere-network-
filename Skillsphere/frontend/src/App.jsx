@@ -10,6 +10,7 @@ import EventsPage from '../pages/events'
 import SignupPage from '../pages/signup'
 import SigninPage from '../pages/signin'
 import Profile from '../pages/profile'
+import PublicProfile from '../pages/PublicProfile'
 import UserPage from '../pages/User_page'
 
 
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/events" element={<EventsPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/signin" element={<SigninPage />} />
+        <Route path="/profile/:username" element={<PublicProfile />} />
         <Route path="/profile" element={<Profile />} />
         
         <Route path="/blog" element={<Blogpage />} />
