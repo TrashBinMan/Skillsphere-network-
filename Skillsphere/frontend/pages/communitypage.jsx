@@ -10,6 +10,7 @@ export default function CommunityPage() {
 	const canvasRef = useRef(null);
 	const navigate = useNavigate();
 	const [activeFilter, setActiveFilter] = useState("All");
+	const [zoekterm, setZoekterm] = useState("");
 
 	const filterOptions = ["All", "JavaScript", "TypeScript", "Python", "React", "HTML/CSS", "C#", "C++"];
 
@@ -39,10 +40,16 @@ export default function CommunityPage() {
 		{ name: "Systems Core", members: "7.9K", stack: ["C++", "Python"], accent: "cpp" },
 	];
 
-	const visibleServers =
-		activeFilter === "All"
-			? servers
-			: servers.filter((server) => server.stack.includes(activeFilter));
+	const visibleServers = servers.filter((server) => {
+		const matchesFilter = activeFilter === "All" || server.stack.includes(activeFilter);
+		const zoekLower = zoekterm.trim().toLowerCase();
+		const matchesSearch =
+			zoekLower === "" ||
+			server.name.toLowerCase().includes(zoekLower) ||
+			server.stack.some((tag) => tag.toLowerCase().includes(zoekLower));
+
+		return matchesFilter && matchesSearch;
+	});
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -155,6 +162,7 @@ export default function CommunityPage() {
 				<div className="space-nebula space-n4" />
 				<canvas ref={canvasRef} className="space-canvas" />
 			</div>
+			
 
 			<nav aria-label="Primary navigation">
 				<Link to="/" className="logo" aria-label="Go to home">
@@ -209,7 +217,7 @@ export default function CommunityPage() {
 								<button
 									key={filter}
 									type="button"
-									onClick={() => setActiveFilter(filter)}
+									onClick={() => setActiveFilter((current) => (current === filter ? "All" : filter))}
 									aria-pressed={activeFilter === filter}
 									className={`community-filter-chip ${filterAccentClass[filter]}${
 										activeFilter === filter ? " is-active" : ""
@@ -220,7 +228,17 @@ export default function CommunityPage() {
 							))}
 						</div>
 					</div>
-
+				<div className="community-panel-search">
+					<div className="searchContainer">
+						<input
+							type="text"
+							placeholder="Search a community..."
+							value={zoekterm}
+							onChange={(e) => setZoekterm(e.target.value)}
+							className="searchBar"
+						/>
+					</div>
+				</div>
 					<div className="community-thumb-grid">
 						{visibleServers.map((server) => (
 							<article key={server.name} className="community-thumb-card">

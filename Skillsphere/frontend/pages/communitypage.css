@@ -160,6 +160,36 @@
 	border-bottom: 1px solid rgba(30, 41, 59, 0.14);
 }
 
+.community-panel-search {
+	position: relative;
+	z-index: 1;
+	width: min(1120px, calc(100vw - 48px));
+	margin: 24px auto 0;
+	padding: 0 16px;
+}
+
+.searchContainer {
+	display: flex;
+	justify-content: center;
+}
+
+.searchBar {
+	width: 100%;
+	max-width: 900px;
+	height: 60px;
+	border: 1px solid rgb(82, 42, 75);
+	border-radius: 30px;
+	padding: 0 25px;
+	font-size: 22px;
+	background: rgba(15, 23, 42, 0.72);
+	color: rgb(255, 255, 255);
+	outline: none;
+	backdrop-filter: blur(10px);
+}
+
+.searchBar::placeholder {
+	color: rgba(255, 255, 255, 0.6);
+}
 
 .community-filter-row {
 	display: flex;
